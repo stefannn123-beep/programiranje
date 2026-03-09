@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stefan Staničić | Portfolio</title>
+  <style>@import url('https://fonts.googleapis.com/css2?family=Bangers&family=Oswald:wght@300;400;600;700&family=Share+Tech+Mono&display=swap');
+
+:root {
+  --tmnt-green: #00c853;
+  --tmnt-dark-green: #007a33;
+  --tmnt-black: #0a0a0a;
+  --tmnt-dark: #111111;
+  --glow: 0 0 20px rgba(0,200,83,0.5), 0 0 40px rgba(0,200,83,0.2);
+  --glow-strong: 0 0 30px rgba(0,200,83,0.8), 0 0 60px rgba(0,200,83,0.4);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background: var(--tmnt-black);
+  color: #e0e0e0;
+  font-family: 'Oswald', sans-serif;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,200,83,0.02) 40px, rgba(0,200,83,0.02) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,200,83,0.02) 40px, rgba(0,200,83,0.02) 41px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ===== NAV ===== */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(10,10,10,0.97);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--tmnt-green);
+  box-shadow: 0 2px 20px rgba(0,200,83,0.3);
+}
+
+nav {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 70px;
+}
+
+.logo {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: var(--tmnt-green);
+  letter-spacing: 3px;
+  text-shadow: var(--glow);
+}
+
+.navlink {
+  display: flex;
+  gap: 5px;
+  list-style: none;
+}
+
+.navlink a {
+  display: block;
+  padding: 8px 20px;
+  color: #ccc;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+  transition: all 0.3s;
+}
+
+.navlink a:hover,
+.navlink a.active {
+  color: var(--tmnt-green);
+  border-color: var(--tmnt-green);
+  box-shadow: 0 0 15px rgba(0,200,83,0.3);
+  text-shadow: 0 0 10px rgba(0,200,83,0.5);
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 70px 20px 50px;
+  background: radial-gradient(ellipse at center, #0d2010 0%, #0a0a0a 70%);
+  border-bottom: 1px solid var(--tmnt-dark-green);
+}
+
+.page-header h1 {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(3rem, 8vw, 6rem);
+  color: var(--tmnt-green);
+  letter-spacing: 6px;
+  text-shadow: 3px 3px 0 var(--tmnt-dark-green), 0 0 40px rgba(0,200,83,0.5);
+  margin-bottom: 10px;
+}
+
+.page-header p {
+  color: #555;
+  letter-spacing: 4px;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+
+/* ===== SECTIONS ===== */
+.section {
+  position: relative;
+  z-index: 1;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+
+.section + .section {
+  border-top: 1px solid rgba(0,200,83,0.1);
+}
+
+.section-title {
+  font-family: 'Bangers', cursive;
+  font-size: 2rem;
+  color: var(--tmnt-green);
+  letter-spacing: 5px;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid var(--tmnt-dark-green);
+  text-shadow: 0 0 20px rgba(0,200,83,0.3);
+}
+
+/* ===== CARDS GRID ===== */
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  background: var(--tmnt-dark);
+  border: 1px solid #1e1e1e;
+  border-radius: 4px;
+  padding: 20px;
+  transition: all 0.3s;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: var(--tmnt-green);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.3s;
+}
+
+.card:hover {
+  border-color: var(--tmnt-dark-green);
+  box-shadow: 0 0 20px rgba(0,200,83,0.15);
+  transform: translateY(-2px);
+}
+
+.card:hover::before { transform: scaleY(1); }
+
+.zad-label {
+  font-family: 'Bangers', cursive;
+  font-size: 1.1rem;
+  color: var(--tmnt-green);
+  letter-spacing: 3px;
+  margin-bottom: 8px;
+  text-shadow: 0 0 10px rgba(0,200,83,0.4);
+}
+
+.card p {
+  color: #777;
+  font-size: 0.85rem;
+  font-family: 'Share Tech Mono', monospace;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.card-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.card a {
+  flex: 1;
+  display: block;
+  text-align: center;
+  padding: 7px 10px;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 3px;
+  transition: all 0.2s;
+}
+
+.card a:first-of-type {
+  background: transparent;
+  color: var(--tmnt-green);
+  border: 1px solid var(--tmnt-green);
+}
+
+.card a:first-of-type:hover {
+  background: var(--tmnt-green);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0,200,83,0.4);
+}
+
+.card a:last-of-type {
+  background: var(--tmnt-green);
+  color: #000;
+  font-weight: 700;
+  border: 1px solid var(--tmnt-green);
+}
+
+.card a:last-of-type:hover {
+  background: #00e676;
+  box-shadow: 0 0 15px rgba(0,200,83,0.5);
+}
+
+/* ===== HERO (index) ===== */
+.hero {
+  position: relative;
+  min-height: 85vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #0d2010 0%, #0a0a0a 70%);
+  overflow: hidden;
+}
+
+.pipes {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 100px;
+  display: flex;
+  justify-content: space-around;
+  align-items: flex-end;
+  pointer-events: none;
+}
+
+.pipe {
+  width: 55px;
+  background: linear-gradient(to bottom, #1a3a1a, #0d200d);
+  border: 2px solid var(--tmnt-dark-green);
+  border-bottom: none;
+  position: relative;
+}
+
+.pipe::before {
+  content: '';
+  position: absolute;
+  top: -14px; left: -7px; right: -7px;
+  height: 14px;
+  background: #1a3a1a;
+  border: 2px solid var(--tmnt-dark-green);
+  border-bottom: none;
+}
+
+.pipe:nth-child(1) { height: 75px; }
+.pipe:nth-child(2) { height: 45px; }
+.pipe:nth-child(3) { height: 85px; }
+.pipe:nth-child(4) { height: 55px; }
+.pipe:nth-child(5) { height: 70px; }
+.pipe:nth-child(6) { height: 40px; }
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: 40px 20px;
+}
+
+.hero-title {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(4rem, 12vw, 9rem);
+  line-height: 0.9;
+  letter-spacing: 8px;
+  color: var(--tmnt-green);
+  text-shadow: 4px 4px 0 var(--tmnt-dark-green), 8px 8px 0 rgba(0,0,0,0.5), 0 0 60px rgba(0,200,83,0.6);
+  animation: heroGlow 3s ease-in-out infinite alternate;
+  margin-bottom: 15px;
+}
+
+@keyframes heroGlow {
+  from { text-shadow: 4px 4px 0 var(--tmnt-dark-green), 0 0 30px rgba(0,200,83,0.4); }
+  to { text-shadow: 4px 4px 0 var(--tmnt-dark-green), 0 0 80px rgba(0,200,83,0.9); }
+}
+
+.hero-sub {
+  font-family: 'Bangers', cursive;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  letter-spacing: 6px;
+  color: #fff;
+  text-shadow: 2px 2px 0 #000;
+  margin-bottom: 15px;
+}
+
+.hero-name {
+  font-size: clamp(0.9rem, 2vw, 1.2rem);
+  color: var(--tmnt-green);
+  letter-spacing: 4px;
+  font-weight: 300;
+  text-transform: uppercase;
+  margin-bottom: 40px;
+}
+
+.turtles-row {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+  margin: 25px 0 35px;
+  flex-wrap: wrap;
+}
+
+.turtle-icon {
+  width: 75px; height: 75px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.2rem;
+  border: 3px solid;
+  animation: turtleBob 2s ease-in-out infinite;
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+
+.turtle-icon:hover { transform: scale(1.2) rotate(10deg) !important; }
+.turtle-icon:nth-child(1) { border-color: #1565c0; box-shadow: 0 0 15px rgba(21,101,192,0.5); animation-delay:0s; }
+.turtle-icon:nth-child(2) { border-color: #e53935; box-shadow: 0 0 15px rgba(229,57,53,0.5); animation-delay:0.3s; }
+.turtle-icon:nth-child(3) { border-color: #6a0dad; box-shadow: 0 0 15px rgba(106,13,173,0.5); animation-delay:0.6s; }
+.turtle-icon:nth-child(4) { border-color: #e65100; box-shadow: 0 0 15px rgba(230,81,0,0.5); animation-delay:0.9s; }
+
+@keyframes turtleBob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+/* About section */
+.about-container {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 60px;
+  align-items: start;
+}
+
+@media (max-width: 768px) { .about-container { grid-template-columns: 1fr; } }
+
+.about-avatar {
+  text-align: center;
+}
+
+.avatar-frame {
+  width: 180px; height: 180px;
+  margin: 0 auto 20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #0d2010, #0a0a0a);
+  border: 3px solid var(--tmnt-green);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 4.5rem;
+  animation: avatarPulse 4s ease-in-out infinite;
+}
+
+@keyframes avatarPulse {
+  0%,100% { box-shadow: 0 0 30px rgba(0,200,83,0.5); }
+  50% { box-shadow: 0 0 60px rgba(0,200,83,0.9); }
+}
+
+.avatar-name {
+  font-family: 'Bangers', cursive;
+  font-size: 1.7rem;
+  color: var(--tmnt-green);
+  letter-spacing: 4px;
+  text-shadow: 0 0 15px rgba(0,200,83,0.4);
+  margin-bottom: 5px;
+}
+
+.avatar-role {
+  font-size: 0.78rem;
+  color: #444;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.about-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.stat-box {
+  background: rgba(0,200,83,0.05);
+  border: 1px solid var(--tmnt-dark-green);
+  padding: 12px 8px;
+  text-align: center;
+  border-radius: 3px;
+}
+
+.stat-num {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: var(--tmnt-green);
+  display: block;
+}
+
+.stat-label {
+  font-size: 0.6rem;
+  color: #444;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  display: block;
+  margin-top: 3px;
+}
+
+.about-content h3 {
+  font-family: 'Bangers', cursive;
+  font-size: 1.8rem;
+  color: #fff;
+  letter-spacing: 3px;
+  margin-bottom: 15px;
+}
+
+.about-content p {
+  color: #666;
+  line-height: 1.8;
+  margin-bottom: 15px;
+  font-weight: 300;
+  letter-spacing: 0.5px;
+}
+
+.about-content p strong { color: var(--tmnt-green); font-weight: 600; }
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.skill-item { display: flex; flex-direction: column; gap: 5px; }
+
+.skill-name {
+  font-size: 0.78rem;
+  color: #777;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  display: flex;
+  justify-content: space-between;
+}
+
+.skill-bar {
+  height: 4px;
+  background: #1a1a1a;
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.skill-fill {
+  height: 100%;
+  background: linear-gradient(to right, var(--tmnt-dark-green), var(--tmnt-green));
+  border-radius: 2px;
+  animation: skillGrow 2s ease forwards;
+}
+
+@keyframes skillGrow { from { width: 0; } }
+
+/* Game cards (pit.html) */
+.games-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 25px;
+}
+
+.game-card {
+  background: var(--tmnt-dark);
+  border: 1px solid #1e1e1e;
+  border-radius: 6px;
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+.game-card:hover {
+  border-color: var(--tmnt-green);
+  box-shadow: 0 8px 30px rgba(0,200,83,0.15);
+  transform: translateY(-4px);
+}
+
+.game-banner {
+  height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.game-banner-1 { background: linear-gradient(135deg, #0d1a2e, #1a3050); }
+.game-banner-2 { background: linear-gradient(135deg, #1a0d2e, #2e1a50); }
+.game-banner-3 { background: linear-gradient(135deg, #1a1a0d, #2e2a10); }
+.game-banner-4 { background: linear-gradient(135deg, #0d2010, #1a3a1a); }
+.game-banner-5 { background: linear-gradient(135deg, #2e0d0d, #501a1a); }
+.game-banner-6 { background: linear-gradient(135deg, #0d1a2e, #1a2e3a); }
+.game-banner-7 { background: linear-gradient(135deg, #1a1020, #2a1840); }
+.game-banner-8 { background: linear-gradient(135deg, #2e1a0d, #503010); }
+.game-banner-9 { background: linear-gradient(135deg, #0d2020, #103030); }
+.game-banner-10 { background: linear-gradient(135deg, #201020, #301a30); }
+.game-banner-11 { background: linear-gradient(135deg, #102010, #1a3020); }
+
+.game-info {
+  padding: 18px 20px;
+  border-top: 1px solid #1a1a1a;
+}
+
+.game-number {
+  font-family: 'Bangers', cursive;
+  font-size: 0.85rem;
+  color: var(--tmnt-green);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.game-title {
+  font-family: 'Bangers', cursive;
+  font-size: 1.6rem;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.game-desc {
+  font-size: 0.8rem;
+  color: #555;
+  font-family: 'Share Tech Mono', monospace;
+  line-height: 1.5;
+  margin-bottom: 15px;
+}
+
+.game-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-kod {
+  flex: 1;
+  padding: 8px;
+  background: transparent;
+  border: 1px solid var(--tmnt-green);
+  color: var(--tmnt-green);
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  display: block;
+}
+
+.btn-kod:hover {
+  background: var(--tmnt-green);
+  color: #000;
+  box-shadow: 0 0 15px rgba(0,200,83,0.4);
+}
+
+.btn-dokaz {
+  flex: 1;
+  padding: 8px;
+  background: var(--tmnt-green);
+  border: none;
+  color: #000;
+  font-family: 'Oswald', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  border-radius: 3px;
+  text-decoration: none;
+  text-align: center;
+  transition: all 0.2s;
+  display: block;
+}
+
+.btn-dokaz:hover {
+  background: #00e676;
+  box-shadow: 0 0 15px rgba(0,200,83,0.5);
+}
+
+/* ===== FOOTER ===== */
+footer {
+  position: relative;
+  z-index: 1;
+  background: #050505;
+  border-top: 2px solid var(--tmnt-dark-green);
+  padding: 30px 20px;
+  text-align: center;
+  color: #2a2a2a;
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+/* Section divider */
+.section-separator {
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(to right, transparent, var(--tmnt-dark-green), var(--tmnt-green), var(--tmnt-dark-green), transparent);
+  position: relative;
+  z-index: 1;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0a0a0a; }
+::-webkit-scrollbar-thumb { background: var(--tmnt-dark-green); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--tmnt-green); }
+</style>
+</head>
+<body>
+
+<header>
+  <nav>
+    <h1 class="logo">🐢 Stefan<span style="color:#fff">CODE</span></h1>
+    <ul class="navlink">
+      <li><a href="index.html" class="active">O Autoru</a></li>
+      <li><a href="zadaci.html">C++ Zadaci</a></li>
+      <li><a href="pit.html">C# Igrice</a></li>
+    </ul>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="pipes">
+    <div class="pipe"></div>
+    <div class="pipe"></div>
+    <div class="pipe"></div>
+    <div class="pipe"></div>
+    <div class="pipe"></div>
+    <div class="pipe"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-title">NINJA<br>CODER</div>
+    <div class="hero-sub">Programiranje iz Senke</div>
+    <div class="hero-name">Stefan Staničić • Portfolio</div>
+    <div class="turtles-row">
+      <div class="turtle-icon">🐢</div>
+      <div class="turtle-icon">🐢</div>
+      <div class="turtle-icon">🐢</div>
+      <div class="turtle-icon">🐢</div>
+    </div>
+    <a href="zadaci.html" style="display:inline-block; padding:12px 40px; background:var(--tmnt-green); color:#000; font-family:'Oswald',sans-serif; font-weight:700; letter-spacing:3px; text-transform:uppercase; text-decoration:none; border-radius:3px; font-size:1rem; transition:all 0.2s;" onmouseover="this.style.background='#00e676'; this.style.boxShadow='0 0 25px rgba(0,200,83,0.6)'" onmouseout="this.style.background='var(--tmnt-green)'; this.style.boxShadow='none'">Pogledaj Zadatke</a>
+  </div>
+</div>
+
+<div class="section-separator"></div>
+
+<!-- O AUTORU -->
+<div style="position:relative;z-index:1;max-width:1200px;margin:0 auto;padding:80px 20px;">
+  <div class="about-container">
+
+    <div class="about-avatar">
+      <div class="avatar-frame">🥷</div>
+      <div class="avatar-name">Stefan Staničić</div>
+      <div class="avatar-role">C++ & C# Developer</div>
+      <div class="about-stats">
+        <div class="stat-box">
+          <span class="stat-num">45</span>
+          <span class="stat-label">C++ Zadaci</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">3</span>
+          <span class="stat-label">C# Igrice</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-num">2</span>
+          <span class="stat-label">Jezici</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-content">
+      <h3>Ko Sam Ja?</h3>
+      <p>Zdravo! Ja sam <strong>Stefan Staničić</strong>, učenik koji se bavi programiranjem u <strong>C++</strong> i <strong>C#</strong>. Na ovom sajtu možete pronaći sve moje zadatke i projekte.</p>
+      <p>Moji <strong>C++ zadaci</strong> pokrivaju teme od osnovnih petlji i nizova, struktura i klasa, sve do naprednih koncepata kao što su <strong>polimorfizam</strong>, izvedene klase i izuzeci.</p>
+      <p>U sekciji <strong>C# Igrice</strong> (Primenjene Informacione Tehnologije) možete pogledati mini igrice koje sam razvio u Visual Studio-u koristeći Windows Forms — od pomeranja objekata do Flappy Bird klona i lavirinta.</p>
+      <div class="skills-grid">
+        <div class="skill-item">
+          <span class="skill-name">C++ <span>88%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:88%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">C# <span>78%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:78%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">OOP <span>85%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:85%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Algoritmi <span>80%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:80%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Windows Forms <span>75%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:75%"></div></div>
+        </div>
+        <div class="skill-item">
+          <span class="skill-name">Strukture Podataka <span>82%</span></span>
+          <div class="skill-bar"><div class="skill-fill" style="width:82%"></div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>🐢 Stefan Staničić • C++ & C# Portfolio © 2025</p>
+</footer>
+
+</body>
+</html>
